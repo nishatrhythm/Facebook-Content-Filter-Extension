@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Filter",
+  "version": "1.0.0",
+  "description": "Control your Facebook experience by filtering distracting content from your feed",
+  "permissions": ["storage", "activeTab", "alarms"],
+  "host_permissions": ["*://*.facebook.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end",
+      "css": ["style.css"]
+    }
+  ],
+  "icons": {
+    "48": "icon.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
